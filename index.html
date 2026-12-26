@@ -4,146 +4,342 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>rishn1920</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;510;590&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #0a0b10;
-            --bg-card: #12141c;
-            --border: #1e2230;
-            --text: #e8eaf0;
-            --muted: #8b90a5;
-            --accent: #00d4ff;
-            --accent-2: #7c5cff;
+            --bg: #08090a;
+            --panel: #0f1011;
+            --surface: #191a1b;
+            --text: #f7f8f8;
+            --text-2: #d0d6e0;
+            --text-3: #8a8f98;
+            --text-4: #62666d;
+            --accent: #7170ff;
+            --accent-hover: #828fff;
+            --accent-bg: #5e6ad2;
+            --border-subtle: rgba(255,255,255,0.05);
+            --border-standard: rgba(255,255,255,0.08);
+            --border-solid: #23252a;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { -webkit-font-smoothing: antialiased; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            font-feature-settings: "cv01", "ss03";
             background: var(--bg);
             color: var(--text);
-            line-height: 1.65;
+            line-height: 1.6;
             min-height: 100vh;
         }
-        .wrap {
-            max-width: 760px;
+        .container {
+            max-width: 1080px;
             margin: 0 auto;
-            padding: 4rem 1.5rem 3rem;
+            padding: 0 24px;
         }
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(15, 16, 17, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .nav-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-weight: 510;
+            font-size: 14px;
+            color: var(--text-2);
+            text-decoration: none;
+            letter-spacing: -0.01em;
+        }
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 24px; align-items: center; }
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 510;
+            color: var(--text-2);
+            text-decoration: none;
+        }
+        .nav-links a:hover { color: var(--text); }
+        .nav-cta {
+            background: var(--accent-bg);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 510;
+            padding: 6px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background 0.15s;
+        }
+        .nav-cta:hover { background: var(--accent-hover); text-decoration: none; }
+
         .hero {
+            padding: 96px 0 72px;
             text-align: center;
-            padding: 2rem 0 3rem;
         }
-        .avatar {
-            width: 110px;
-            height: 110px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        .badge {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
-            font-size: 2.4rem;
-            font-weight: 700;
+            gap: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border-standard);
+            border-radius: 9999px;
+            padding: 5px 14px;
+            font-size: 12px;
+            font-weight: 510;
+            color: var(--text-2);
+            margin-bottom: 28px;
+        }
+        .dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: #10b981;
+        }
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 510;
+            line-height: 1.0;
+            letter-spacing: -1.408px;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+        .hero h1 span {
+            background: linear-gradient(180deg, #fff 30%, #8a8f98 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 18px;
+            font-weight: 400;
+            line-height: 1.60;
+            color: var(--text-3);
+            letter-spacing: -0.165px;
+            max-width: 560px;
+            margin: 0 auto 36px;
+        }
+        .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 510;
+            padding: 9px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: all 0.15s;
+        }
+        .btn-primary {
+            background: var(--accent-bg);
             color: #fff;
-            margin-bottom: 1.25rem;
-            box-shadow: 0 0 40px rgba(0, 212, 255, 0.25);
+            border: 1px solid transparent;
         }
-        h1 {
-            font-size: 2.1rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
+        .btn-primary:hover { background: var(--accent-hover); }
+        .btn-ghost {
+            background: rgba(255,255,255,0.02);
+            color: var(--text-2);
+            border: 1px solid rgb(36, 40, 44);
         }
-        .tagline {
-            color: var(--muted);
-            font-size: 1.05rem;
-            margin-top: 0.4rem;
+        .btn-ghost:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+
+        .section { padding: 64px 0; }
+        .section-title {
+            font-size: 28px;
+            font-weight: 400;
+            letter-spacing: -0.704px;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+        .section-sub {
+            font-size: 15px;
+            color: var(--text-3);
+            margin-bottom: 40px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
         }
         .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 1.5rem 1.6rem;
-            margin: 1rem 0;
-        }
-        .card h2 {
-            color: var(--accent);
-            font-size: 1rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            margin-bottom: 0.6rem;
-        }
-        .card p, .card li { color: #c4c8d6; }
-        .card ul { padding-left: 1.2rem; }
-        .card li { margin: 0.3rem 0; }
-        a { color: var(--accent); text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .links a {
-            display: inline-block;
-            margin: 0.3rem 1rem 0.3rem 0;
-            padding: 0.45rem 0.9rem;
-            background: #1a1e2b;
-            border: 1px solid var(--border);
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-standard);
             border-radius: 8px;
-            font-size: 0.95rem;
+            padding: 24px;
+            transition: background 0.15s;
         }
-        .links a:hover { text-decoration: none; border-color: var(--accent); }
-        .legal a {
-            display: inline-block;
-            margin: 0.3rem 1rem 0.3rem 0;
-            color: var(--muted);
+        .card:hover { background: rgba(255,255,255,0.04); }
+        .card-icon {
+            width: 32px; height: 32px;
+            border-radius: 6px;
+            background: rgba(113,112,255,0.12);
+            border: 1px solid rgba(113,112,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            font-size: 16px;
         }
-        .footer {
+        .card h3 {
+            font-size: 20px;
+            font-weight: 590;
+            letter-spacing: -0.24px;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+        .card p {
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.60;
+            color: var(--text-3);
+            letter-spacing: -0.165px;
+        }
+
+        .link-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-standard);
+            border-radius: 8px;
+            padding: 20px 24px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.15s;
+        }
+        .link-card:hover {
+            background: rgba(255,255,255,0.04);
+            border-color: rgba(113,112,255,0.3);
+        }
+        .link-card .label { font-size: 15px; font-weight: 400; color: var(--text-2); }
+        .link-card .arrow { color: var(--text-4); font-size: 16px; }
+
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 32px 0;
             text-align: center;
-            color: #555b6e;
-            font-size: 0.85rem;
-            margin-top: 3rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid var(--border);
         }
-        @media (max-width: 520px) {
-            .wrap { padding: 2.5rem 1.1rem 2rem; }
-            h1 { font-size: 1.7rem; }
-            .avatar { width: 88px; height: 88px; font-size: 2rem; }
+        footer p {
+            font-size: 13px;
+            color: var(--text-4);
+            font-weight: 400;
+        }
+        footer a { color: var(--text-3); text-decoration: none; }
+        footer a:hover { color: var(--text-2); }
+
+        @media (max-width: 640px) {
+            .hero { padding: 64px 0 48px; }
+            .hero h1 { font-size: 36px; letter-spacing: -1.056px; }
+            .hero p { font-size: 16px; }
+            .nav-links { gap: 16px; }
+            .nav-links a:not(.nav-cta) { display: none; }
         }
     </style>
 </head>
 <body>
-    <div class="wrap">
-        <div class="hero">
-            <div class="avatar">r1</div>
-            <h1>rishn1920</h1>
-            <p class="tagline">Builder &middot; Developer &middot; Media</p>
+    <nav>
+        <div class="nav-inner">
+            <a href="/" class="logo">rishn<span>1920</span></a>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#work">Work</a>
+                <a href="#links">Links</a>
+                <a href="https://github.com/rishn1920" class="nav-cta">GitHub &rarr;</a>
+            </div>
         </div>
+    </nav>
 
-        <div class="card">
-            <h2>About</h2>
+    <div class="container">
+        <section class="hero">
+            <div class="badge"><span class="dot"></span> Available for work</div>
+            <h1>Building things<br><span>at the intersection of code &amp; media</span></h1>
             <p>
-                I'm a builder working across software, media, and automation.
-                This site is my personal corner of the web.
+                Developer, creator, and automation enthusiast. I build software,
+                produce media, and use AI to move faster. This is my corner of the web.
             </p>
-        </div>
+            <div class="hero-actions">
+                <a href="https://github.com/rishn1920" class="btn btn-primary">View GitHub &rarr;</a>
+                <a href="#work" class="btn btn-ghost">See my work</a>
+            </div>
+        </section>
 
-        <div class="card">
-            <h2>What I do</h2>
-            <ul>
-                <li>Software development &amp; automation</li>
-                <li>Media &amp; content creation</li>
-                <li>AI-assisted workflows</li>
-            </ul>
-        </div>
+        <section class="section" id="about">
+            <h2 class="section-title">About</h2>
+            <p class="section-sub">Who I am and what I care about.</p>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon">&#9670;</div>
+                    <h3>Software &amp; automation</h3>
+                    <p>Building tools and scripts that remove repetitive work. I like clean systems and small, reusable pieces.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">&#9654;</div>
+                    <h3>Media &amp; content</h3>
+                    <p>Creating video and written content in Hinglish, explaining technology and science in a natural way.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">&#9889;</div>
+                    <h3>AI-assisted workflows</h3>
+                    <p>Using AI as leverage for research, generation, and production while keeping human judgment in the loop.</p>
+                </div>
+            </div>
+        </section>
 
-        <div class="card links">
-            <h2>Links</h2>
-            <a href="https://github.com/rishn1920">GitHub</a>
-        </div>
+        <section class="section" id="work">
+            <h2 class="section-title">What I do</h2>
+            <p class="section-sub">Selected areas of focus.</p>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon">&#128736;</div>
+                    <h3>Web &amp; backend</h3>
+                    <p>REST APIs, databases, and reliable services. Comfortable across PHP/Laravel, Node/JS, Python, and Linux.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">&#127916;</div>
+                    <h3>Content &amp; media</h3>
+                    <p>Research-led videos, scripts, and publishing workflows. Original, source-checked content.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">&#129309;</div>
+                    <h3>AI &amp; automation</h3>
+                    <p>Applying AI to production pipelines, QA, and repetitive tasks — with guardrails and verification.</p>
+                </div>
+            </div>
+        </section>
 
-        <div class="card legal">
-            <h2>Legal</h2>
-            <a href="/privacy.html">Privacy Policy</a>
-            <a href="/terms.html">Terms of Service</a>
-        </div>
-
-        <div class="footer">
-            &copy; 2026 rishn1920. All rights reserved.
-        </div>
+        <section class="section" id="links">
+            <h2 class="section-title">Links</h2>
+            <p class="section-sub">Find me elsewhere.</p>
+            <div class="grid">
+                <a href="https://github.com/rishn1920" class="link-card">
+                    <span class="label">GitHub</span>
+                    <span class="arrow">&rarr;</span>
+                </a>
+                <a href="/privacy.html" class="link-card">
+                    <span class="label">Privacy Policy</span>
+                    <span class="arrow">&rarr;</span>
+                </a>
+                <a href="/terms.html" class="link-card">
+                    <span class="label">Terms of Service</span>
+                    <span class="arrow">&rarr;</span>
+                </a>
+            </div>
+        </section>
     </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 rishn1920. Built with care.</p>
+        </div>
+    </footer>
 </body>
 </html>
