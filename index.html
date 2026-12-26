@@ -3,69 +3,147 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>rishn1920 — Personal</title>
+    <title>rishn1920</title>
     <style>
-        * { box-sizing: border-box; }
+        :root {
+            --bg: #0a0b10;
+            --bg-card: #12141c;
+            --border: #1e2230;
+            --text: #e8eaf0;
+            --muted: #8b90a5;
+            --accent: #00d4ff;
+            --accent-2: #7c5cff;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            font-family: system-ui, -apple-system, sans-serif;
-            max-width: 720px;
-            margin: 3rem auto;
-            padding: 0 1.25rem;
-            background: #0b0c10;
-            color: #e6e6e6;
-            line-height: 1.6;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            min-height: 100vh;
         }
-        h1 { color: #00d4ff; font-size: 1.8rem; margin-bottom: 0.25rem; }
-        .tagline { color: #8a8a9a; margin-top: 0; }
+        .wrap {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem 3rem;
+        }
+        .hero {
+            text-align: center;
+            padding: 2rem 0 3rem;
+        }
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.25);
+        }
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .tagline {
+            color: var(--muted);
+            font-size: 1.05rem;
+            margin-top: 0.4rem;
+        }
         .card {
-            background: #14161f;
-            border: 1px solid #232634;
-            padding: 1.25rem 1.5rem;
-            border-radius: 10px;
-            margin: 1.25rem 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.5rem 1.6rem;
+            margin: 1rem 0;
         }
-        .card h2 { color: #00d4ff; font-size: 1.1rem; margin: 0 0 0.5rem; }
-        a { color: #00d4ff; }
-        .links a { margin-right: 1rem; }
-        .footer { color: #666; font-size: 0.85rem; margin-top: 2rem; }
+        .card h2 {
+            color: var(--accent);
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.6rem;
+        }
+        .card p, .card li { color: #c4c8d6; }
+        .card ul { padding-left: 1.2rem; }
+        .card li { margin: 0.3rem 0; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .links a {
+            display: inline-block;
+            margin: 0.3rem 1rem 0.3rem 0;
+            padding: 0.45rem 0.9rem;
+            background: #1a1e2b;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+        .links a:hover { text-decoration: none; border-color: var(--accent); }
+        .legal a {
+            display: inline-block;
+            margin: 0.3rem 1rem 0.3rem 0;
+            color: var(--muted);
+        }
+        .footer {
+            text-align: center;
+            color: #555b6e;
+            font-size: 0.85rem;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+        @media (max-width: 520px) {
+            .wrap { padding: 2.5rem 1.1rem 2rem; }
+            h1 { font-size: 1.7rem; }
+            .avatar { width: 88px; height: 88px; font-size: 2rem; }
+        }
     </style>
 </head>
 <body>
-    <h1>rishn1920</h1>
-    <p class="tagline">Personal site &amp; developer</p>
+    <div class="wrap">
+        <div class="hero">
+            <div class="avatar">r1</div>
+            <h1>rishn1920</h1>
+            <p class="tagline">Builder &middot; Developer &middot; Media</p>
+        </div>
 
-    <div class="card">
-        <h2>About</h2>
-        <p>
-            I'm a builder working across software, media, and automation.
-            This site is my personal corner of the web.
-        </p>
-    </div>
+        <div class="card">
+            <h2>About</h2>
+            <p>
+                I'm a builder working across software, media, and automation.
+                This site is my personal corner of the web.
+            </p>
+        </div>
 
-    <div class="card">
-        <h2>What I do</h2>
-        <ul>
-            <li>Software development &amp; automation</li>
-            <li>Media &amp; content creation</li>
-            <li>AI-assisted workflows</li>
-        </ul>
-    </div>
+        <div class="card">
+            <h2>What I do</h2>
+            <ul>
+                <li>Software development &amp; automation</li>
+                <li>Media &amp; content creation</li>
+                <li>AI-assisted workflows</li>
+            </ul>
+        </div>
 
-    <div class="card">
-        <h2>Links</h2>
-        <p>
-            GitHub: <a href="https://github.com/rishn1920">github.com/rishn1920</a>
-        </p>
-    </div>
+        <div class="card links">
+            <h2>Links</h2>
+            <a href="https://github.com/rishn1920">GitHub</a>
+        </div>
 
-    <div class="card links">
-        <h2>Legal</h2>
-        <p>
+        <div class="card legal">
+            <h2>Legal</h2>
             <a href="/privacy.html">Privacy Policy</a>
             <a href="/terms.html">Terms of Service</a>
-        </p>
-    </div>
+        </div>
 
-    <p class="footer">&copy; 2026 rishn1920. All rights reserved.</p>
+        <div class="footer">
+            &copy; 2026 rishn1920. All rights reserved.
+        </div>
+    </div>
 </body>
 </html>
