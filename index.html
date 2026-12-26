@@ -24,7 +24,7 @@
             --border-solid: #23252a;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { -webkit-font-smoothing: antialiased; }
+        html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
         body {
             font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             font-feature-settings: "cv01", "ss03";
@@ -32,18 +32,29 @@
             color: var(--text);
             line-height: 1.6;
             min-height: 100vh;
+            overflow-x: hidden;
         }
-        .container {
-            max-width: 1080px;
-            margin: 0 auto;
-            padding: 0 24px;
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+        /* Scroll progress bar */
+        .progress-bar {
+            position: fixed;
+            top: 0; left: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-bg), var(--accent));
+            z-index: 100;
+            width: 0%;
+            transition: width 0.1s linear;
         }
+
+        /* Navigation */
         nav {
             position: sticky;
             top: 0;
-            z-index: 10;
+            z-index: 50;
             background: rgba(15, 16, 17, 0.8);
             backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-subtle);
         }
         .nav-inner {
@@ -69,8 +80,21 @@
             font-weight: 510;
             color: var(--text-2);
             text-decoration: none;
+            transition: color 0.15s;
+            position: relative;
         }
         .nav-links a:hover { color: var(--text); }
+        .nav-links a.active { color: var(--text); }
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
         .nav-cta {
             background: var(--accent-bg);
             color: #fff;
@@ -82,11 +106,33 @@
             transition: background 0.15s;
         }
         .nav-cta:hover { background: var(--accent-hover); text-decoration: none; }
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-2);
+            font-size: 22px;
+            cursor: pointer;
+            padding: 4px 8px;
+        }
 
+        /* Hero */
         .hero {
             padding: 96px 0 72px;
             text-align: center;
+            position: relative;
         }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 600px; height: 400px;
+            background: radial-gradient(ellipse at center, rgba(113,112,255,0.12), transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .hero > * { position: relative; z-index: 1; }
         .badge {
             display: inline-flex;
             align-items: center;
@@ -104,6 +150,11 @@
             width: 6px; height: 6px;
             border-radius: 50%;
             background: #10b981;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
         }
         .hero h1 {
             font-size: 56px;
@@ -139,20 +190,24 @@
             border-radius: 6px;
             text-decoration: none;
             transition: all 0.15s;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
         }
         .btn-primary {
             background: var(--accent-bg);
             color: #fff;
             border: 1px solid transparent;
         }
-        .btn-primary:hover { background: var(--accent-hover); }
+        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
         .btn-ghost {
             background: rgba(255,255,255,0.02);
             color: var(--text-2);
             border: 1px solid rgb(36, 40, 44);
         }
-        .btn-ghost:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+        .btn-ghost:hover { background: rgba(255,255,255,0.04); color: var(--text); transform: translateY(-1px); }
 
+        /* Sections */
         .section { padding: 64px 0; }
         .section-title {
             font-size: 28px;
@@ -176,9 +231,13 @@
             border: 1px solid var(--border-standard);
             border-radius: 8px;
             padding: 24px;
-            transition: background 0.15s;
+            transition: background 0.15s, border-color 0.15s, transform 0.15s;
         }
-        .card:hover { background: rgba(255,255,255,0.04); }
+        .card:hover {
+            background: rgba(255,255,255,0.04);
+            border-color: rgba(113,112,255,0.3);
+            transform: translateY(-2px);
+        }
         .card-icon {
             width: 32px; height: 32px;
             border-radius: 6px;
@@ -221,7 +280,54 @@
             border-color: rgba(113,112,255,0.3);
         }
         .link-card .label { font-size: 15px; font-weight: 400; color: var(--text-2); }
-        .link-card .arrow { color: var(--text-4); font-size: 16px; }
+        .link-card .arrow { color: var(--text-4); font-size: 16px; transition: transform 0.15s; }
+        .link-card:hover .arrow { transform: translateX(4px); color: var(--accent); }
+
+        /* Contact */
+        .contact-card {
+            background: linear-gradient(135deg, rgba(94,106,210,0.1), rgba(113,112,255,0.05));
+            border: 1px solid rgba(113,112,255,0.2);
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+        }
+        .contact-card h3 {
+            font-size: 24px;
+            font-weight: 510;
+            letter-spacing: -0.5px;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+        .contact-card p {
+            color: var(--text-3);
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+        .email-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-bg);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 510;
+            padding: 11px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background 0.15s;
+        }
+        .email-btn:hover { background: var(--accent-hover); }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
 
         footer {
             border-top: 1px solid var(--border-subtle);
@@ -236,23 +342,43 @@
         footer a { color: var(--text-3); text-decoration: none; }
         footer a:hover { color: var(--text-2); }
 
-        @media (max-width: 640px) {
+        /* Mobile menu */
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            .nav-links {
+                position: fixed;
+                top: 56px;
+                left: 0;
+                right: 0;
+                background: var(--panel);
+                flex-direction: column;
+                padding: 16px 24px 24px;
+                gap: 16px;
+                border-bottom: 1px solid var(--border-subtle);
+                transform: translateY(-120%);
+                transition: transform 0.3s ease;
+            }
+            .nav-links.open { transform: translateY(0); }
+            .nav-links a { font-size: 15px; }
+            .nav-links a.active::after { display: none; }
             .hero { padding: 64px 0 48px; }
             .hero h1 { font-size: 36px; letter-spacing: -1.056px; }
             .hero p { font-size: 16px; }
-            .nav-links { gap: 16px; }
-            .nav-links a:not(.nav-cta) { display: none; }
         }
     </style>
 </head>
 <body>
+    <div class="progress-bar" id="progressBar"></div>
+
     <nav>
         <div class="nav-inner">
             <a href="/" class="logo">rishn<span>1920</span></a>
-            <div class="nav-links">
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">&#9776;</button>
+            <div class="nav-links" id="navLinks">
                 <a href="#about">About</a>
                 <a href="#work">Work</a>
                 <a href="#links">Links</a>
+                <a href="#contact">Contact</a>
                 <a href="https://github.com/rishn1920" class="nav-cta">GitHub &rarr;</a>
             </div>
         </div>
@@ -273,20 +399,20 @@
         </section>
 
         <section class="section" id="about">
-            <h2 class="section-title">About</h2>
-            <p class="section-sub">Who I am and what I care about.</p>
+            <h2 class="section-title reveal">About</h2>
+            <p class="section-sub reveal">Who I am and what I care about.</p>
             <div class="grid">
-                <div class="card">
+                <div class="card reveal">
                     <div class="card-icon">&#9670;</div>
                     <h3>Software &amp; automation</h3>
                     <p>Building tools and scripts that remove repetitive work. I like clean systems and small, reusable pieces.</p>
                 </div>
-                <div class="card">
+                <div class="card reveal">
                     <div class="card-icon">&#9654;</div>
                     <h3>Media &amp; content</h3>
                     <p>Creating video and written content in Hinglish, explaining technology and science in a natural way.</p>
                 </div>
-                <div class="card">
+                <div class="card reveal">
                     <div class="card-icon">&#9889;</div>
                     <h3>AI-assisted workflows</h3>
                     <p>Using AI as leverage for research, generation, and production while keeping human judgment in the loop.</p>
@@ -295,43 +421,51 @@
         </section>
 
         <section class="section" id="work">
-            <h2 class="section-title">What I do</h2>
-            <p class="section-sub">Selected areas of focus.</p>
+            <h2 class="section-title reveal">What I do</h2>
+            <p class="section-sub reveal">Selected areas of focus.</p>
             <div class="grid">
-                <div class="card">
+                <div class="card reveal">
                     <div class="card-icon">&#128736;</div>
                     <h3>Web &amp; backend</h3>
                     <p>REST APIs, databases, and reliable services. Comfortable across PHP/Laravel, Node/JS, Python, and Linux.</p>
                 </div>
-                <div class="card">
+                <div class="card reveal">
                     <div class="card-icon">&#127916;</div>
                     <h3>Content &amp; media</h3>
                     <p>Research-led videos, scripts, and publishing workflows. Original, source-checked content.</p>
                 </div>
-                <div class="card">
+                <div class="card reveal">
                     <div class="card-icon">&#129309;</div>
                     <h3>AI &amp; automation</h3>
-                    <p>Applying AI to production pipelines, QA, and repetitive tasks — with guardrails and verification.</p>
+                    <p>Applying AI to production pipelines, QA, and repetitive tasks &mdash; with guardrails and verification.</p>
                 </div>
             </div>
         </section>
 
         <section class="section" id="links">
-            <h2 class="section-title">Links</h2>
-            <p class="section-sub">Find me elsewhere.</p>
+            <h2 class="section-title reveal">Links</h2>
+            <p class="section-sub reveal">Find me elsewhere.</p>
             <div class="grid">
-                <a href="https://github.com/rishn1920" class="link-card">
+                <a href="https://github.com/rishn1920" class="link-card reveal">
                     <span class="label">GitHub</span>
                     <span class="arrow">&rarr;</span>
                 </a>
-                <a href="/privacy.html" class="link-card">
+                <a href="/privacy.html" class="link-card reveal">
                     <span class="label">Privacy Policy</span>
                     <span class="arrow">&rarr;</span>
                 </a>
-                <a href="/terms.html" class="link-card">
+                <a href="/terms.html" class="link-card reveal">
                     <span class="label">Terms of Service</span>
                     <span class="arrow">&rarr;</span>
                 </a>
+            </div>
+        </section>
+
+        <section class="section" id="contact">
+            <div class="contact-card reveal">
+                <h3>Let's connect</h3>
+                <p>Have a project or question? Reach out at your email.</p>
+                <a href="mailto:rishn1920@gmail.com" class="email-btn">&#9993; rishn1920@gmail.com</a>
             </div>
         </section>
     </div>
@@ -341,5 +475,58 @@
             <p>&copy; 2026 rishn1920. Built with care.</p>
         </div>
     </footer>
+
+    <script>
+        // Mobile hamburger menu
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+        // Close menu when a link is clicked
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('open'));
+        });
+
+        // Scroll progress bar
+        const progressBar = document.getElementById('progressBar');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = height > 0 ? (scrollTop / height) * 100 : 0;
+            progressBar.style.width = progress + '%';
+        });
+
+        // Active nav highlighting
+        const sections = document.querySelectorAll('section[id]');
+        const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.id;
+                }
+            });
+            navAnchors.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Scroll reveal animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
 </body>
 </html>
